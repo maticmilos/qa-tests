@@ -42,7 +42,7 @@ jobs:
             -e TEST_PASSWORD=${{ secrets.TEST_PASSWORD }} \
             -e HEADLESS=True \
             qa-tests:latest \
-            /bin/bash -c "mkdir -p test-results/allure-results && pytest" || true
+            /bin/bash -c "mkdir -p test-results && pytest" || true
 
           # Copy results from container to host
           docker cp qa-tests-run:/app/test-results ./test-results || true
