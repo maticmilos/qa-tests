@@ -45,12 +45,21 @@ jobs:
             /bin/bash -c "mkdir -p test-results && pytest -m smoke"
           TEST_EXIT_CODE=$?
 
-          # Copy results from container to host (always run)
-          docker cp qa-tests-run:/app/test-results ./test-results || true
+          # Copy results from container to host
+          echo "=== Copying results from container to host..."
+          docker cp qa-tests-run:/app/test-results ./test-results
+          COPY_EXIT_CODE=$?
+          echo "Docker cp exit code: $COPY_EXIT_CODE"
 
           # Debug: List what was copied
-          echo "Files in test-results:"
-          ls -la test-results/ || echo "test-results directory not found"
+          echo "=== Current directory:"
+          pwd
+          echo "=== Files in current directory:"
+          ls -la
+          echo "=== Files in host test-results directory:"
+          ls -la test-results/ || echo "test-results directory not found on host"
+          echo "=== All files recursively:"
+          find test-results -type f 2>/dev/null || echo "No files found"
 
           # Clean up container (always run)
           docker rm qa-tests-run

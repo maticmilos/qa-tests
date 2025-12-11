@@ -13,7 +13,6 @@ class TestPlansAPI:
         testplans = testplans_client.list_testplans()
         assert isinstance(testplans, list)
 
-    @pytest.mark.smoke
     def test_get_testplan(self, testplans_client):
         created = testplans_client.create_testplan(name="TP to Get")
         retrieved = testplans_client.get_testplan(created['id'])
