@@ -35,7 +35,7 @@ jobs:
 
       - name: Run tests
         run: |
-          mkdir -p test-results
+          mkdir -p test-results/allure-results
           docker run --rm \
             -v ${{ github.workspace }}/test-results:/app/test-results \
             -e BASE_URL=https://qa-app-ylol.onrender.com \
