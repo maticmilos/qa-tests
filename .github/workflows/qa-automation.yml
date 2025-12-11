@@ -35,7 +35,7 @@ jobs:
 
       - name: Run tests
         run: |
-          mkdir -p test-results/allure-results
+          mkdir -p test-results
           docker run --rm \
             -v ${{ github.workspace }}/test-results:/app/test-results \
             -e BASE_URL=https://qa-app-ylol.onrender.com \
@@ -43,7 +43,8 @@ jobs:
             -e TEST_USERNAME=${{ secrets.TEST_USERNAME }} \
             -e TEST_PASSWORD=${{ secrets.TEST_PASSWORD }} \
             -e HEADLESS=True \
-            qa-tests:latest
+            qa-tests:latest \
+            /bin/bash -c "mkdir -p test-results/allure-results && pytest"
 
       - name: Upload Allure results
         if: always()
