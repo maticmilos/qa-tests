@@ -22,7 +22,6 @@ class TestFeatures:
         # Verify Add Feature button is visible
         expect(features_list_page.locate(features_list_page.ADD_FEATURE_BUTTON)).to_be_visible()
 
-    @pytest.mark.smoke
     def test_create_feature(self, authenticated_page, base_url):
         """Test creating a feature with all fields filled"""
         page = authenticated_page

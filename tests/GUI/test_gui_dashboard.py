@@ -33,7 +33,6 @@ class TestDashboard:
         expect(dashboard.locate(dashboard.LINK_TEST_RUNS)).to_be_visible()
         expect(dashboard.locate(dashboard.LINK_FEATURES)).to_be_visible()
 
-    @pytest.mark.smoke
     def test_dashboard_navigate_to_features(self, authenticated_page, base_url):
         """Test navigation from dashboard to Features page"""
         page = authenticated_page
