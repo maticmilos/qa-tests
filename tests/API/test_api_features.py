@@ -6,6 +6,7 @@ import allure
 class TestFeaturesAPI:
     """Simplified API tests - only essential CRUD operations"""
 
+    @pytest.mark.smoke
     @allure.story("Create Feature")
     @allure.severity(allure.severity_level.CRITICAL)
     @allure.title("API: Create new feature")
@@ -31,6 +32,7 @@ class TestFeaturesAPI:
         with allure.step("Verify response is a list"):
             assert isinstance(features, list)
 
+    @pytest.mark.smoke
     @allure.story("Get Feature")
     @allure.severity(allure.severity_level.NORMAL)
     @allure.title("API: Get feature by ID")

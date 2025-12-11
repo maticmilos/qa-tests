@@ -22,6 +22,7 @@ class TestCasesGUI:
         # Verify Add Test Case button is visible
         expect(testcases_list_page.locate(testcases_list_page.ADD_BUTTON)).to_be_visible()
 
+    @pytest.mark.smoke
     def test_create_testcase(self, authenticated_page, base_url):
         """Test creating a test case"""
         page = authenticated_page
