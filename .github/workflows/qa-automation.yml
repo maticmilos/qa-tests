@@ -1,10 +1,10 @@
 name: QA Tests
 
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+#  push:
+#    branches: [ main ]
+#  pull_request:
+#    branches: [ main ]
   workflow_dispatch:
   schedule:
     - cron: "0 2 * * *"
@@ -35,6 +35,7 @@ jobs:
 
       - name: Run tests
         run: |
+          # Run tests and capture exit code
           docker run --name qa-tests-run \
             -e BASE_URL=https://qa-app-ylol.onrender.com \
             -e API_BASE_URL=https://qa-app-ylol.onrender.com/api \
@@ -42,13 +43,26 @@ jobs:
             -e TEST_PASSWORD=${{ secrets.TEST_PASSWORD }} \
             -e HEADLESS=True \
             qa-tests:latest \
-            /bin/bash -c "mkdir -p test-results && pytest" || true
+            /bin/bash -c "mkdir -p test-results && pytest"
+          TEST_EXIT_CODE=$?
 
-          # Copy results from container to host
+          # Copy results from container to host (always run)
           docker cp qa-tests-run:/app/test-results ./test-results || true
 
-          # Clean up container
+          # Clean up container (always run)
           docker rm qa-tests-run
+
+          # Exit with test exit code to properly report success/failure
+          exit $TEST_EXIT_CODE
+
+      - name: Publish Test Results
+        if: always()
+        uses: dorny/test-reporter@v1
+        with:
+          name: Test Results
+          path: test-results/junit-report.xml
+          reporter: java-junit
+          fail-on-error: false
 
       - name: Upload Allure results
         if: always()
