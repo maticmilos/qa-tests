@@ -37,9 +37,7 @@ jobs:
         run: |
           mkdir -p test-results
           docker run --rm \
-            -v ${{ github.workspace }}/test-results:/app/allure-results \
-            -v ${{ github.workspace }}/test-results:/app/screenshots \
-            -v ${{ github.workspace }}/junit-report.xml:/app/junit-report.xml \
+            -v ${{ github.workspace }}/test-results:/app/test-results \
             -e BASE_URL=https://qa-app-ylol.onrender.com \
             -e API_BASE_URL=https://qa-app-ylol.onrender.com/api \
             -e TEST_USERNAME=${{ secrets.TEST_USERNAME }} \
@@ -60,7 +58,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: junit-xml
-          path: junit-report.xml
+          path: test-results/junit-report.xml
           retention-days: 30
 
 
