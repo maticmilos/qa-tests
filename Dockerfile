@@ -6,7 +6,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
-RUN mkdir -p allure-results screenshots reports
+RUN mkdir -p test-results/allure-results screenshots reports
 
 ENV HEADLESS=True
 ENV PYTHONUNBUFFERED=1
