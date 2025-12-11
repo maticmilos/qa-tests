@@ -69,6 +69,75 @@ pytest --browser webkit
 pytest --headless
 ```
 
+## Docker
+
+### Build Docker Image
+
+```bash
+docker build -t qa-tests:latest .
+```
+
+### Run Tests in Docker
+
+**Basic run (all tests):**
+```bash
+docker run --rm \
+  -e BASE_URL=http://host.docker.internal:8000 \
+  -e API_BASE_URL=http://host.docker.internal:8000/api \
+  -e TEST_USERNAME=your_username \
+  -e TEST_PASSWORD=your_password \
+  -e HEADLESS=True \
+  qa-tests:latest
+```
+
+**Run specific test suite:**
+```bash
+# GUI tests only
+docker run --rm \
+  -e BASE_URL=http://host.docker.internal:8000 \
+  -e TEST_USERNAME=your_username \
+  -e TEST_PASSWORD=your_password \
+  qa-tests:latest \
+  pytest tests/GUI/
+
+# API tests only
+docker run --rm \
+  -e API_BASE_URL=http://host.docker.internal:8000/api \
+  -e TEST_USERNAME=your_username \
+  -e TEST_PASSWORD=your_password \
+  qa-tests:latest \
+  pytest tests/API/
+```
+
+**Save test results (with volumes):**
+```bash
+docker run --rm \
+  -v $(pwd)/test-results:/app/allure-results \
+  -v $(pwd)/test-results/junit-report.xml:/app/junit-report.xml \
+  -e BASE_URL=http://host.docker.internal:8000 \
+  -e API_BASE_URL=http://host.docker.internal:8000/api \
+  -e TEST_USERNAME=your_username \
+  -e TEST_PASSWORD=your_password \
+  qa-tests:latest
+
+# View Allure report
+allure serve test-results/
+```
+
+**Interactive shell (debugging):**
+```bash
+docker run --rm -it \
+  -e BASE_URL=http://host.docker.internal:8000 \
+  qa-tests:latest \
+  /bin/bash
+```
+
+### Notes
+
+- `host.docker.internal` works on **macOS** and **Windows** Docker Desktop
+- On **Linux**, use your host IP address instead (e.g., `192.168.1.X`)
+- Ensure qa-app has `host.docker.internal` in `ALLOWED_HOSTS` (Django)
+
 ## Allure Reports
 
 **Generate and view report:**
