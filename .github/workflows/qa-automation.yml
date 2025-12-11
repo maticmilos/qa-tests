@@ -49,6 +49,10 @@ jobs:
           # Copy results from container to host (always run)
           docker cp qa-tests-run:/app/test-results ./test-results || true
 
+          # Debug: List what was copied
+          echo "Files in test-results:"
+          ls -la test-results/ || echo "test-results directory not found"
+
           # Clean up container (always run)
           docker rm qa-tests-run
 
