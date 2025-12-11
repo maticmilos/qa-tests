@@ -1,0 +1,16 @@
+FROM mcr.microsoft.com/playwright/python:v1.49.1-noble
+
+# set working directory in container
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+
+RUN mkdir -p allure-results screenshots reports
+
+ENV HEADLESS=True
+ENV PYTHONUNBUFFERED=1
+
+CMD ["pytest"]
+
+
