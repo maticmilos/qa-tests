@@ -1,3 +1,5 @@
+import pytest
+
 from page_objects.dashboard_page import DashboardPage
 from page_objects.feature_page import FeaturePage
 
