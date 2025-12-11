@@ -1,0 +1,66 @@
+name: QA Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 2 * * *"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Wake up Render app
+        run: |
+          echo "Waking up qa-app on Render"
+          for i in {1..25}; do
+            STATUS=$(curl -o /dev/null -s -w "%{http_code}" https://qa-app-ylol.onrender.com)
+            if [ "$STATUS" -eq 200 ] || [ "$STATUS" -eq 302 ]; then
+              echo "App is awake! (HTTP $STATUS)"
+              break
+            fi
+            echo "Attempt $i/25 - Status: $STATUS - waiting 5s..."
+            sleep 5
+          done
+        timeout-minutes: 3
+
+      - name: Build Docker image
+        run: docker build -t qa-tests:latest .
+
+      - name: Run tests
+        run: |
+          mkdir -p test-results
+          docker run --rm \
+            -v ${{ github.workspace }}/test-results:/app/allure-results \
+            -v ${{ github.workspace }}/test-results:/app/screenshots \
+            -v ${{ github.workspace }}/junit-report.xml:/app/junit-report.xml \
+            -e BASE_URL=https://qa-app-ylol.onrender.com \
+            -e API_BASE_URL=https://qa-app-ylol.onrender.com/api \
+            -e TEST_USERNAME=${{ secrets.TEST_USERNAME }} \
+            -e TEST_PASSWORD=${{ secrets.TEST_PASSWORD }} \
+            -e HEADLESS=True \
+            qa-tests:latest
+
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: test-results/
+          retention-days: 30
+
+      - name: Upload JUnit XML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-xml
+          path: junit-report.xml
+          retention-days: 30
+
+
