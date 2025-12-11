@@ -1,0 +1,39 @@
+.git
+  .gitignore
+
+  # Python
+  __pycache__
+  *.pyc
+  *.pyo
+  *.pyd
+  .Python
+  *.so
+  .venv
+  venv/
+  ENV/
+
+  # IDEs
+  .idea/
+  .vscode/
+  *.swp
+  *.swo
+
+  # Test outputs
+  allure-results/
+  allure-report/
+  screenshots/
+  reports/
+  .pytest_cache/
+
+  # Environment
+  .env
+  .env.local
+
+  # Documentation
+  *.md
+  !README.md
+
+  # Docker
+  Dockerfile
+  .dockerignore
+  docker-compose.yml
