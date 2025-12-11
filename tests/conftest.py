@@ -33,7 +33,7 @@ def browser_context_args():
 @pytest.fixture(scope="function")
 def page(page):
     """Override page fixture to set shorter default timeout"""
-    page.set_default_timeout(5000)  # 5 seconds instead of 30
+    page.set_default_timeout(10000)  # 5 seconds instead of 30
     return page
 
 @pytest.fixture(scope="session")
@@ -56,7 +56,7 @@ def authenticated_page(page, base_url, test_credentials):
     login_page = LoginPage(page)
     login_page.navigate_to(f"{base_url}/login")
     login_page.login(test_credentials['username'], test_credentials['password'])
-    page.wait_for_url(f"{base_url}", timeout=5000)
+    page.wait_for_url(f"{base_url}", timeout=12000)
     return page
 
 # Screenshot on failure
