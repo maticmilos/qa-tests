@@ -22,6 +22,7 @@ class TestPlansGUI:
         # Verify Add Test Plan button is visible
         expect(testplans_list_page.locate(testplans_list_page.ADD_BUTTON)).to_be_visible()
 
+    @pytest.mark.smoke
     def test_create_testplan(self, authenticated_page, base_url):
         """Test creating a test plan"""
         page = authenticated_page

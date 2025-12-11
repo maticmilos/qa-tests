@@ -3,6 +3,7 @@ from page_objects.testplan_page import TestPlanPage
 
 class TestPlansHyb:
 
+    @pytest.mark.smoke
     def test_edit_testplan(self, authenticated_page, base_url, testplans_client):
         """Test editing a test plan using API for setup and GUI for edit"""
         testplan_json = testplans_client.create_testplan(

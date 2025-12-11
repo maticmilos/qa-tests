@@ -33,6 +33,7 @@ class TestDashboard:
         expect(dashboard.locate(dashboard.LINK_TEST_RUNS)).to_be_visible()
         expect(dashboard.locate(dashboard.LINK_FEATURES)).to_be_visible()
 
+    @pytest.mark.smoke
     def test_dashboard_navigate_to_features(self, authenticated_page, base_url):
         """Test navigation from dashboard to Features page"""
         page = authenticated_page
@@ -57,6 +58,7 @@ class TestDashboard:
         page.wait_for_url(f"{base_url}/testcases/", timeout=10000)
         assert "/testcases/" in page.url
 
+    @pytest.mark.smoke
     def test_dashboard_navigate_to_test_plans(self, authenticated_page, base_url):
         """Test navigation from dashboard to Test Plans page"""
         page = authenticated_page

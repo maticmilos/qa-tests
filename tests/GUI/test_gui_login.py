@@ -7,6 +7,7 @@ from page_objects.login_page import LoginPage
 @allure.feature("Authentication")
 class TestLogin:
 
+    @pytest.mark.smoke
     @allure.story("Successful Login")
     @allure.severity(allure.severity_level.CRITICAL)
     @allure.title("User can login with valid credentials")

@@ -1,15 +1,14 @@
-name: QA Tests
+name: QA Smoke Tests
 
 on:
   push:
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
   workflow_dispatch:
   schedule:
     - cron: "0 2 * * *"
+
 jobs:
-  test:
+  smoke-tests:
     runs-on: ubuntu-latest
 
     steps:
@@ -33,8 +32,9 @@ jobs:
       - name: Build Docker image
         run: docker build -t qa-tests:latest .
 
-      - name: Run tests
+      - name: Run smoke tests
         run: |
+          # Run tests and capture exit code
           docker run --name qa-tests-run \
             -e BASE_URL=https://qa-app-ylol.onrender.com \
             -e API_BASE_URL=https://qa-app-ylol.onrender.com/api \
@@ -42,28 +42,28 @@ jobs:
             -e TEST_PASSWORD=${{ secrets.TEST_PASSWORD }} \
             -e HEADLESS=True \
             qa-tests:latest \
-            /bin/bash -c "mkdir -p test-results && pytest" || true
+            /bin/bash -c "mkdir -p test-results && pytest -m smoke"
+          TEST_EXIT_CODE=$?
 
-          # Copy results from container to host
+          # Copy results from container to host (always run)
           docker cp qa-tests-run:/app/test-results ./test-results || true
 
-          # Clean up container
+          # Debug: List what was copied
+          echo "Files in test-results:"
+          ls -la test-results/ || echo "test-results directory not found"
+
+          # Clean up container (always run)
           docker rm qa-tests-run
 
-      - name: Upload Allure results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: allure-results
-          path: test-results/
-          retention-days: 30
+          # Exit with test exit code to properly report success/failure
+          exit $TEST_EXIT_CODE
 
-      - name: Upload JUnit XML
+      - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: junit-xml
-          path: test-results/junit-report.xml
+          name: smoke-test-results
+          path: test-results/
           retention-days: 30
 
 

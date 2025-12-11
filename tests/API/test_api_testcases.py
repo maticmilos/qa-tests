@@ -4,11 +4,13 @@ import pytest
 class TestCasesAPI:
     """Simplified API tests - only essential CRUD operations"""
 
+    @pytest.mark.smoke
     def test_create_testcase(self, testcases_client):
         testcase = testcases_client.create_testcase(name="Test Case", description="Desc")
         assert testcase['name'] == "Test Case"
         assert 'id' in testcase
 
+    @pytest.mark.smoke
     def test_list_testcases(self, testcases_client):
         testcases = testcases_client.list_testcases()
         assert isinstance(testcases, list)

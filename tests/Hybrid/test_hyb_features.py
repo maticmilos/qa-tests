@@ -20,6 +20,7 @@ class TestFeaturesHyb:
         feature_list_page = feature_edit_page.edit_feature(new_name, new_description, new_jira_link)
         assert feature_list_page.feature_exists_by_name(new_name), f"Feature '{new_name}' not found in list"
 
+    @pytest.mark.smoke
     def test_delete_feature(self, authenticated_page, base_url, features_client):
         str_timestamp = str(authenticated_page.evaluate('Date.now()'))
         feature_json = features_client.create_feature(name=f"Test delete feature {str_timestamp}",

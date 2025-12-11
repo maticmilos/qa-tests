@@ -22,6 +22,7 @@ class TestRunsGUI:
         # Verify Add Test Run button is visible
         expect(testruns_list_page.locate(testruns_list_page.ADD_BUTTON)).to_be_visible()
 
+    @pytest.mark.smoke
     def test_create_testrun(self, authenticated_page, base_url, testplans_client):
         """Test creating a test run"""
         # Create a test plan first (required for test run)

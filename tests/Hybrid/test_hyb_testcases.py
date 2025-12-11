@@ -35,6 +35,7 @@ class TestCasesHyb:
         testcase_list_page = testcase_edit_page.delete_testcase()
         assert not testcase_list_page.testcase_exists_by_name(testcase_json['name'])
 
+    @pytest.mark.smoke
     def test_create_testcase_with_feature(self, authenticated_page, base_url, features_client):
         """Test creating a test case with a feature association (API setup + GUI action)"""
         from page_objects.dashboard_page import DashboardPage

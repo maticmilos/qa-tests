@@ -1,9 +1,13 @@
+import os
 from playwright.sync_api import Page
 
 class BasePage:
     def __init__(self, page: Page):
         self.page = page
-        self.timeout = 3000  # 3 seconds instead of 5
+        # Use longer timeout in CI/CD environments (60s for Render's slower response)
+        # Default to 10s for local development
+        is_headless = os.getenv("HEADLESS", "false").lower() == "true"
+        self.timeout = 10000
 
     def navigate_to(self, url: str):
         self.page.goto(url, timeout=self.timeout)

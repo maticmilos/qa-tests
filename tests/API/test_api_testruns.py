@@ -4,6 +4,7 @@ import pytest
 class TestRunsAPI:
     """Simplified API tests - only essential CRUD operations"""
 
+    @pytest.mark.smoke
     def test_create_testrun(self, testruns_client, testplans_client, testcases_client):
         testcase = testcases_client.create_testcase(name="TC for TR")
         testplan = testplans_client.create_testplan(name="TP for TR", testcases=[testcase['id']])
